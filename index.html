@@ -34,11 +34,14 @@
         body { font-family: 'Inter', sans-serif; }
         h1, h2, h3, h4, h5, h6 { font-family: 'Playfair Display', serif; }
 
-        /* Tighter Dropdown Menus */
-        .nav-item { position: relative; }
-        .dropdown-menu { display: none; opacity: 0; transform: translateY(10px); transition: all 0.3s ease; position: absolute; top: 100%; pt-4; }
-        /* Invisible bridge so mouse doesn't lose hover */
-        .dropdown-menu::before { content: ''; position: absolute; top: -15px; left: 0; right: 0; height: 15px; }
+        /* Tighter Dropdown Menus - Fixed Magnetic Hover Bug */
+        .nav-item { position: relative; display: inline-block; }
+        .dropdown-menu { 
+            display: none; opacity: 0; transform: translateY(10px); 
+            transition: all 0.2s ease; position: absolute; top: 100%; pt-2; 
+        }
+        /* Bridge restricted to exactly below the button to prevent side-triggering */
+        .dropdown-menu::before { content: ''; position: absolute; top: -10px; left: 0; width: 100%; height: 10px; }
         .nav-item:hover .dropdown-menu { display: block; opacity: 1; transform: translateY(0); }
 
         /* Slideshow Animation */
@@ -79,13 +82,27 @@
             transform: scale(1.03) rotate(-1deg);
             box-shadow: 0 25px 50px -12px rgba(0, 168, 89, 0.25);
         }
+
+        /* Ambassador Quote Styling */
+        .ambassador-quote { position: relative; }
+        .ambassador-quote::before {
+            content: '\201C'; position: absolute; top: -40px; left: -10px;
+            font-size: 8rem; color: rgba(0, 168, 89, 0.15); font-family: 'Playfair Display', serif;
+            line-height: 1; pointer-events: none;
+        }
+
+        /* Scroll Progress Button Ring */
+        #progress-container {
+            background: conic-gradient(transparent 0, transparent 100%);
+            padding: 3px; /* border thickness */
+        }
     </style>
 </head>
 <body class="bg-gov-black text-gray-200 antialiased selection:bg-gov-red selection:text-white relative overflow-x-hidden">
 
     <header class="fixed top-0 w-full z-[100] flex flex-col shadow-2xl">
-        <div class="bg-gov-gray text-gray-400 text-center py-1.5 text-[10px] font-bold tracking-widest uppercase border-b border-gray-800">
-            Conceptual Portfolio Project — Not an Official Government Web Portal
+        <div class="bg-gov-gray text-gray-300 text-center py-1.5 text-[10px] font-bold tracking-widest uppercase border-b border-gray-800 flex justify-center items-center">
+            <i class="fa-solid fa-building-flag mr-2 text-gov-green"></i> Official Web Portal of the Diplomatic Mission of the Republic of Somaliland
         </div>
 
         <nav class="w-full bg-gov-black/95 backdrop-blur-md border-b border-gray-800 transition-all relative z-50">
@@ -111,7 +128,7 @@
                             <button class="text-gray-300 hover:text-white text-sm font-semibold tracking-wide transition flex items-center py-2" aria-expanded="false">
                                 Consular Directives <i class="fa-solid fa-chevron-down ml-2 text-[10px]"></i>
                             </button>
-                            <div class="dropdown-menu left-0 w-56 bg-gov-charcoal border border-gray-800 rounded-lg shadow-2xl py-2 z-50">
+                            <div class="dropdown-menu -left-4 w-56 bg-gov-charcoal border border-gray-800 rounded-lg shadow-2xl py-2 z-50 mt-1">
                                 <a href="#" class="block px-4 py-3 text-sm text-gray-300 hover:bg-gray-800 hover:text-white border-l-2 border-transparent hover:border-gov-green transition">Electronic Travel Auth (ETA)</a>
                                 <a href="#" class="block px-4 py-3 text-sm text-gray-300 hover:bg-gray-800 hover:text-white border-l-2 border-transparent hover:border-gov-green transition">Passport Issuance</a>
                                 <a href="#" class="block px-4 py-3 text-sm text-gray-300 hover:bg-gray-800 hover:text-white border-l-2 border-transparent hover:border-gov-green transition">Document Legalization</a>
@@ -122,7 +139,7 @@
                             <button class="text-gray-300 hover:text-white text-sm font-semibold tracking-wide transition flex items-center py-2" aria-expanded="false">
                                 Bilateral Accords <i class="fa-solid fa-chevron-down ml-2 text-[10px]"></i>
                             </button>
-                            <div class="dropdown-menu left-1/2 -translate-x-1/2 w-[500px] bg-gov-charcoal border border-gray-800 rounded-lg shadow-2xl p-6 z-50 flex gap-6 mt-2">
+                            <div class="dropdown-menu left-1/2 -translate-x-1/2 w-[500px] bg-gov-charcoal border border-gray-800 rounded-lg shadow-2xl p-6 z-50 flex gap-6 mt-1">
                                 <div class="w-1/2 border-r border-gray-700 pr-6">
                                     <h4 class="font-serif text-white mb-4 border-b border-gray-700 pb-2">Economic Policy</h4>
                                     <a href="#" class="block py-2 text-sm text-gray-400 hover:text-gov-green transition">Trade & Investment Protocols</a>
@@ -195,7 +212,7 @@
                 Embassy of Somaliland <br> <span class="text-gov-green">in Tel Aviv</span>
             </h1>
             
-            <p class="text-lg text-gray-300 max-w-3xl mx-auto font-light leading-relaxed mb-16 drop-shadow-lg">
+            <p class="text-lg text-gray-300 max-w-3xl mx-auto font-bold leading-relaxed mb-16 drop-shadow-lg">
                 Exercising sovereign jurisdiction to facilitate streamlined consular services, ratify foreign direct investment, and broadcast official state communiqués between the Republic of Somaliland and the State of Israel.
             </p>
 
@@ -270,7 +287,57 @@
         </div>
     </section>
 
-    <section class="py-24 bg-gov-black border-b border-gray-900">
+    <section class="py-16 bg-gov-black border-b border-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-xs text-gov-white font-bold tracking-widest uppercase mb-2">Our Mandate</h2>
+                <h3 class="text-4xl font-serif text-white">Guiding Principles</h3>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="group relative rounded-xl overflow-hidden h-[400px] hover-lift">
+                    <img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1200&q=80" class="img-portrait absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-30 transition-opacity duration-500" alt="Mission">
+                    <div class="absolute inset-0 bg-gradient-to-t from-gov-black via-gov-black/60 to-transparent"></div>
+                    <div class="absolute inset-0 p-8 flex flex-col justify-end">
+                        <i class="fa-solid fa-bullseye text-3xl text-gov-green mb-4"></i>
+                        <h4 class="text-2xl font-serif text-white mb-3">Our Mission</h4>
+                        <p class="text-gray-300 text-sm mb-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500 transform translate-y-4 group-hover:translate-y-0 line-clamp-3">
+                            To actively promote and protect the national interests of Somaliland within the State of Israel, fostering resilient partnerships in trade, technology, and mutual security.
+                        </p>
+                        <button class="bg-gov-green/20 border border-gov-green text-white hover:bg-gov-green px-5 py-2.5 rounded text-xs font-bold uppercase tracking-wider w-max transition">Read More</button>
+                    </div>
+                </div>
+
+                <div class="group relative rounded-xl overflow-hidden h-[400px] hover-lift">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1200&q=80" class="img-portrait absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-30 transition-opacity duration-500" alt="Vision">
+                    <div class="absolute inset-0 bg-gradient-to-t from-gov-black via-gov-black/60 to-transparent"></div>
+                    <div class="absolute inset-0 p-8 flex flex-col justify-end">
+                        <i class="fa-solid fa-eye text-3xl text-white mb-4"></i>
+                        <h4 class="text-2xl font-serif text-white mb-3">Our Vision</h4>
+                        <p class="text-gray-300 text-sm mb-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500 transform translate-y-4 group-hover:translate-y-0 line-clamp-3">
+                            Envisioning a future defined by deeply integrated diplomatic channels, where shared innovation between our peoples drives enduring peace and unprecedented economic prosperity.
+                        </p>
+                        <button class="bg-white/10 border border-white text-white hover:bg-white hover:text-black px-5 py-2.5 rounded text-xs font-bold uppercase tracking-wider w-max transition">Read More</button>
+                    </div>
+                </div>
+
+                <div class="group relative rounded-xl overflow-hidden h-[400px] hover-lift">
+                    <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1200&q=80" class="img-portrait absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-30 transition-opacity duration-500" alt="Values">
+                    <div class="absolute inset-0 bg-gradient-to-t from-gov-black via-gov-black/60 to-transparent"></div>
+                    <div class="absolute inset-0 p-8 flex flex-col justify-end">
+                        <i class="fa-solid fa-scale-balanced text-3xl text-gov-red mb-4"></i>
+                        <h4 class="text-2xl font-serif text-white mb-3">Core Values</h4>
+                        <p class="text-gray-300 text-sm mb-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500 transform translate-y-4 group-hover:translate-y-0 line-clamp-3">
+                            Guided by integrity, transparency, and the unwavering commitment to democratic principles, we serve our citizens abroad while building bridges of cultural understanding.
+                        </p>
+                        <button class="bg-gov-red/20 border border-gov-red text-white hover:bg-gov-red px-5 py-2.5 rounded text-xs font-bold uppercase tracking-wider w-max transition">Read More</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-gov-black border-b border-gray-900">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row gap-16 items-center">
                 <div class="w-full md:w-1/3 relative ambassador-wrapper cursor-pointer">
@@ -280,9 +347,13 @@
                 <div class="w-full md:w-2/3">
                     <h2 class="text-xs text-gov-green font-bold tracking-widest uppercase mb-2"><i class="fa-solid fa-pen-nib mr-2"></i> The Ambassador's Desk</h2>
                     <h3 class="text-4xl font-serif text-white mb-6">A Message from the Head of Mission</h3>
-                    <p class="text-gray-300 text-lg font-light leading-relaxed mb-6">
-                        "Following the historic mutual recognition of our nations, it is my profound honor to serve as the first Ambassador of the Republic of Somaliland to the State of Israel. Our mission is to forge an unbreakable bond centered on mutual prosperity. Drawing from my tenure as representative to Taiwan and as a Presidential advisor, I am committed to advancing our strategic partnership with a dedicated focus on cutting-edge agricultural technology, shared security frameworks, and robust global trade."
-                    </p>
+                    
+                    <div class="ambassador-quote bg-[#1a1a1a] rounded-r-xl border-l-4 border-gov-green p-8 shadow-inner mb-8">
+                        <p class="text-gray-200 text-xl font-serif italic leading-relaxed">
+                            "Following the historic mutual recognition of our nations, it is my profound honor to serve as the first Ambassador of the Republic of Somaliland to the State of Israel. Our mission is to forge an unbreakable bond centered on mutual prosperity. Drawing from my tenure as representative to Taiwan and as a Presidential advisor, I am committed to advancing our strategic partnership with a dedicated focus on cutting-edge agricultural technology, shared security frameworks, and robust global trade."
+                        </p>
+                    </div>
+
                     <div class="border-l-2 border-gov-red pl-4">
                         <h4 class="font-serif text-white text-xl">H.E. Dr. Mohamed Hagi</h4>
                         <p class="text-sm text-gray-400 uppercase tracking-widest mt-1">Ambassador Extraordinary and Plenipotentiary</p>
@@ -296,7 +367,7 @@
         <div class="c-green"></div><div class="c-white"></div><div class="c-red"></div>
     </div>
 
-    <section class="py-24 bg-gov-charcoal border-b border-gray-800 relative overflow-hidden">
+    <section class="py-16 bg-gov-charcoal border-b border-gray-800 relative overflow-hidden">
         <div class="absolute right-0 top-0 w-1/2 h-full bg-gradient-to-l from-gov-black to-transparent opacity-50 z-0"></div>
         <div class="absolute right-[-10%] top-[-20%] text-[300px] text-gray-900/20 z-0"><i class="fa-solid fa-globe"></i></div>
         
@@ -333,7 +404,7 @@
         </div>
     </section>
 
-    <section class="py-24 bg-gov-black">
+    <section class="py-16 bg-gov-black">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="mb-16 border-l-4 border-gov-green pl-6 max-w-4xl">
                 <h2 class="text-5xl font-serif text-white mb-6">Discover Somaliland</h2>
@@ -438,57 +509,161 @@
         </div>
     </section>
 
+    <section class="py-20 bg-gov-black border-t border-gray-900 overflow-hidden relative">
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <path d="M0,100 C30,50 70,50 100,0 L100,100 Z" fill="#00A859"></path>
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-xs text-white font-bold tracking-widest uppercase mb-2">A Journey Through Time</h2>
+                <h3 class="text-5xl font-serif text-white mb-4">A Shared History</h3>
+                <div class="h-1 w-24 bg-gov-red mx-auto"></div>
+            </div>
+
+            <div class="space-y-24">
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="w-full md:w-1/2 relative group">
+                        <div class="absolute inset-0 bg-gov-gray translate-x-3 translate-y-3 rounded border border-gray-800"></div>
+                        <img src="https://www.thenationalnews.com/resizer/v2/IMFDHMQJYFAPFLOI3K4GC4ZXKU?smart=true&auth=a2094e96982c586094633d2d9b9187cfd5002555d7e63f30308e6d0d358dfcb0&width=812&height=456" alt="Historical Roots" class="relative z-10 w-full h-[500px] object-cover rounded shadow-2xl filter grayscale hover:grayscale-0 transition duration-700">
+                    </div>
+                    <div class="w-full md:w-1/2 md:pl-10">
+                        <span class="text-gov-green font-serif text-xl italic mb-2 block">19th & 20th Centuries</span>
+                        <h4 class="text-3xl font-serif text-white mb-6">Foundational Narratives</h4>
+                        <p class="text-gray-400 leading-relaxed mb-6 text-lg font-light">
+                            Long before formal diplomatic ties, the Horn of Africa served as a historic crossroads for ancient maritime trade routes connecting the Mediterranean to the East. Somaliland’s strategic harbors were pivotal. Historical records trace commercial and cultural exchanges that laid the quiet groundwork for mutual respect between diverse peoples navigating the complexities of regional independence and self-determination.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col md:flex-row-reverse items-center gap-12">
+                    <div class="w-full md:w-1/2 relative group">
+                        <div class="absolute inset-0 bg-gov-charcoal -translate-x-3 translate-y-3 rounded border border-gray-800"></div>
+                        <img src="https://www.geeska.com/sites/default/files/styles/main_664x374/public/2025-12/news%20cover%209.2.jpg.webp?itok=hpOyR28W" alt="Modern Diplomacy" class="relative z-10 w-full h-[500px] object-cover rounded shadow-2xl filter contrast-125 transition duration-700">
+                    </div>
+                    <div class="w-full md:w-1/2 md:pr-10">
+                        <span class="text-gov-white font-serif text-xl italic mb-2 block">Present Day</span>
+                        <h4 class="text-3xl font-serif text-white mb-6">Modern Dawn of Diplomacy</h4>
+                        <p class="text-gray-400 leading-relaxed mb-6 text-lg font-light">
+                            Today, that ancient spirit of exchange has formalized into a dynamic alliance. Driven by shared values of democratic resilience and technological ambition, the establishment of the Embassy marks a new epoch. From pioneering agricultural joint ventures to intelligence sharing for maritime security, the modern narrative of Somaliland and Israel is being written as an artistic blend of heritage and cutting-edge statecraft.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <div class="tricolor-divider">
         <div class="c-green"></div><div class="c-white"></div><div class="c-red"></div>
     </div>
 
     <footer class="bg-gov-charcoal text-white pt-20 pb-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
-            <div>
-                <div class="flex items-center space-x-3 mb-6">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/4/4d/Flag_of_Somaliland.svg" alt="Flag" class="h-6 w-10 rounded-sm">
-                    <h4 class="font-serif text-xl font-bold">Embassy Chancery</h4>
+            <div class="bg-[#0a0a0a] border border-gray-800 p-8 rounded-lg mb-16 flex flex-col md:flex-row items-center justify-between gap-8 shadow-2xl">
+                <div class="md:w-1/2 border-l-4 border-gov-green pl-6">
+                    <h3 class="text-2xl font-serif text-white mb-2">Our Mission Goal</h3>
+                    <p class="text-gray-400 italic font-light">"It is our goal to further Somaliland - Israel relations for the benefit of the citizens of our great nations."</p>
                 </div>
-                <p class="text-gray-400 text-sm mb-6 leading-relaxed">Official administrative headquarters executing the foreign policy and consular directives of the state.</p>
-                <div class="space-y-3 text-sm text-gray-300">
-                    <p class="flex items-start"><i class="fa-solid fa-building-flag w-6 mt-1 text-gov-green"></i> <span>Diplomatic Enclave, Hargeisa</span></p>
-                    <p class="flex items-center"><i class="fa-solid fa-envelope w-6 text-white"></i> consulate@somalilandgov.com</p>
-                    <p class="flex items-center"><i class="fa-solid fa-phone w-6 text-gov-red"></i> +252 63 XXX XXXX</p>
-                </div>
-            </div>
-
-            <div>
-                <h5 class="font-bold uppercase tracking-widest text-sm mb-6 text-gray-200 border-b border-gray-800 pb-3">Consular Affairs</h5>
-                <ul class="space-y-4 text-sm text-gray-400">
-                    <li><a href="#" class="hover:text-white hover:pl-2 transition-all block">Electronic Travel Authorization</a></li>
-                    <li><a href="#" class="hover:text-white hover:pl-2 transition-all block">Passport Issuance & Renewal</a></li>
-                    <li><a href="#" class="hover:text-white hover:pl-2 transition-all block">Document Legalization</a></li>
-                    <li><a href="#" class="hover:text-white hover:pl-2 transition-all block">Citizen Repatriation Services</a></li>
-                    <li><a href="#" class="hover:text-white hover:pl-2 transition-all block">Schedule an Audience</a></li>
-                </ul>
-            </div>
-
-            <div>
-                <h5 class="font-bold uppercase tracking-widest text-sm mb-6 text-gray-200 border-b border-gray-800 pb-3">State Ministries</h5>
-                <ul class="space-y-4 text-sm text-gray-400">
-                    <li><a href="#" class="hover:text-white hover:pl-2 transition-all block">Ministry of Foreign Affairs</a></li>
-                    <li><a href="#" class="hover:text-white hover:pl-2 transition-all block">Ministry of Interior</a></li>
-                    <li><a href="#" class="hover:text-white hover:pl-2 transition-all block">Ministry of Commerce & Trade</a></li>
-                    <li><a href="#" class="hover:text-white hover:pl-2 transition-all block">Ministry of Information</a></li>
-                    <li><a href="#" class="hover:text-white hover:pl-2 transition-all block">The Attorney General's Office</a></li>
-                </ul>
-            </div>
-
-            <div>
-                <h5 class="font-bold uppercase tracking-widest text-sm mb-6 text-gray-200 border-b border-gray-800 pb-3">Operational Hours</h5>
-                <div class="bg-gov-black p-5 rounded-lg border border-gray-800 text-sm text-gray-300 shadow-inner">
-                    <p class="flex justify-between mb-3 border-b border-gray-800 pb-2"><span class="font-bold text-white">Mon - Thu:</span> <span>0800 hrs - 1500 hrs</span></p>
-                    <p class="flex justify-between mb-3 border-b border-gray-800 pb-2"><span class="font-bold text-white">Friday:</span> <span class="text-gov-red font-bold">State Holiday</span></p>
-                    <p class="flex justify-between"><span class="font-bold text-white">Sat - Sun:</span> <span>0900 hrs - 1300 hrs</span></p>
+                <div class="md:w-1/2 w-full">
+                    <h4 class="font-bold uppercase tracking-widest text-xs mb-3 text-white">Never miss an update.</h4>
+                    <p class="text-sm text-gray-500 mb-4">Subscribe to receive regular updates and our monthly diplomatic newsletter.</p>
+                    <div class="flex w-full">
+                        <input type="email" placeholder="Enter your email address" class="bg-gov-black border border-gray-700 text-white px-4 py-3 w-full rounded-l-sm focus:outline-none focus:border-gov-green transition text-sm">
+                        <button class="bg-gov-green hover:bg-green-700 text-white px-6 font-bold uppercase tracking-wider text-xs rounded-r-sm transition">Subscribe</button>
+                    </div>
                 </div>
             </div>
 
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+                
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/4/4d/Flag_of_Somaliland.svg" alt="Flag" class="h-6 w-10 rounded-sm">
+                        <h4 class="font-serif text-xl font-bold">Embassy Chancery</h4>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-6 leading-relaxed">Official administrative headquarters executing the foreign policy and consular directives of the state.</p>
+                    <div class="space-y-3 text-sm text-gray-300">
+                        <p class="flex items-start"><i class="fa-solid fa-building-flag w-6 mt-1 text-gov-green"></i> <span>123 Diplomatic Row,<br>Tel Aviv, Israel 61000</span></p>
+                        <p class="flex items-center hover:text-white transition cursor-pointer"><i class="fa-solid fa-envelope w-6 text-white"></i> info@somalilandisrael.com</p>
+                        <p class="flex items-center"><i class="fa-solid fa-phone w-6 text-gov-red"></i> +972 3 XXX XXXX</p>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h5 class="font-bold uppercase tracking-widest text-xs mb-4 text-gray-500">Follow Us On</h5>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-gov-green transition"><i class="fa-brands fa-twitter"></i></a>
+                            <a href="#" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-white hover:text-black transition"><i class="fa-brands fa-linkedin-in"></i></a>
+                            <a href="#" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-gov-red transition"><i class="fa-brands fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h5 class="font-bold uppercase tracking-widest text-sm mb-6 text-gray-200 border-b border-gray-800 pb-3">Consular Affairs & Enquiries</h5>
+                    <ul class="space-y-4 text-sm text-gray-400 mb-6">
+                        <li><a href="#" class="hover:text-white hover:pl-2 transition-all block">Electronic Travel Authorization</a></li>
+                        <li><a href="#" class="hover:text-white hover:pl-2 transition-all block">Passport Issuance & Renewal</a></li>
+                        <li><a href="#" class="hover:text-white hover:pl-2 transition-all block">Document Legalization</a></li>
+                        <li><a href="#" class="hover:text-white hover:pl-2 transition-all block">Citizen Repatriation Services</a></li>
+                        <li><a href="#" class="hover:text-white hover:pl-2 transition-all block">Schedule an Audience</a></li>
+                        <li><a href="mailto:immigration@somalilandisrael.com" class="hover:text-white transition-all block text-gov-green font-semibold mt-4">immigration@somalilandisrael.com</a></li>
+                        <li><i class="fa-solid fa-phone text-xs mr-2"></i> +972 3 XXX 1234 ext 223</li>
+                    </ul>
+                    
+                    <div class="bg-[#111] border border-gray-800 p-4 rounded text-xs text-gray-500 leading-relaxed mb-4 mt-6">
+                        <p class="mb-2">We wish to notify our esteemed clients that all our consular staff are busy in the morning hours serving clients at the counters. We are therefore unable to answer your telephone calls.</p>
+                        <p>The best and quickest way to reach us is via email or check our website under consular services.</p>
+                    </div>
+                    <div class="border-l-2 border-gov-red pl-3 text-xs text-red-400 italic">
+                        Threatening, abusive or violent behaviour either face to face, over the phone or in correspondence will not be tolerated.
+                    </div>
+                </div>
+
+                <div>
+                    <h5 class="font-bold uppercase tracking-widest text-sm mb-6 text-gray-200 border-b border-gray-800 pb-3">State Ministries</h5>
+                    <ul class="space-y-4 text-sm text-gray-400 mb-8">
+                        <li><a href="#" class="hover:text-white hover:pl-2 transition-all block">Ministry of Foreign Affairs</a></li>
+                        <li><a href="#" class="hover:text-white hover:pl-2 transition-all block">Ministry of Interior</a></li>
+                        <li><a href="#" class="hover:text-white hover:pl-2 transition-all block">Ministry of Commerce & Trade</a></li>
+                        <li><a href="#" class="hover:text-white hover:pl-2 transition-all block">Ministry of Information</a></li>
+                        <li><a href="#" class="hover:text-white hover:pl-2 transition-all block">The Attorney General's Office</a></li>
+                    </ul>
+
+                    <h5 class="font-bold uppercase tracking-widest text-sm mb-6 text-gray-200 border-b border-gray-800 pb-3 mt-8">Quick Links</h5>
+                    <ul class="space-y-4 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white hover:pl-2 transition-all block">News & Events</a></li>
+                        <li><a href="#" class="hover:text-white hover:pl-2 transition-all block">About Somaliland</a></li>
+                        <li><a href="#" class="hover:text-white hover:pl-2 transition-all block">FAQ</a></li>
+                        <li><a href="#" class="hover:text-white hover:pl-2 transition-all block">Staff Login</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h5 class="font-bold uppercase tracking-widest text-sm mb-6 text-gray-200 border-b border-gray-800 pb-3">Operational Hours</h5>
+                    
+                    <div class="mb-6">
+                        <p class="text-white font-bold text-sm mb-2"><i class="fa-solid fa-id-card text-gov-green mr-2"></i> Passport & ID</p>
+                        <p class="text-sm text-gray-400 flex justify-between"><span>Monday - Friday</span> <span>09:30 - 12:30</span></p>
+                        <p class="text-xs text-gov-red mt-1 font-semibold italic">(Appointment Only)</p>
+                    </div>
+
+                    <div class="mb-6">
+                        <p class="text-white font-bold text-sm mb-2"><i class="fa-solid fa-building-flag text-white mr-2"></i> Chancery Hours</p>
+                        <p class="text-sm text-gray-400 flex justify-between mb-1"><span>Mon - Thu</span> <span>0800 - 1500 hrs</span></p>
+                        <p class="text-sm text-gray-400 flex justify-between mb-1"><span>Friday</span> <span class="text-gov-red font-bold">State Holiday</span></p>
+                        <p class="text-sm text-gray-400 flex justify-between"><span>Sat - Sun</span> <span>0900 - 1300 hrs</span></p>
+                    </div>
+
+                    <div>
+                        <p class="text-white font-bold text-sm mb-2"><i class="fa-solid fa-phone text-gray-400 mr-2"></i> Consular Calling Hours</p>
+                        <p class="text-sm text-gray-400 flex justify-between"><span>Monday - Friday</span> <span>14:30 - 16:00</span></p>
+                    </div>
+                </div>
+
+            </div>
         </div>
     </footer>
 
@@ -499,13 +674,19 @@
                 <a href="#" class="hover:text-gray-300 transition">Security & Protocol</a>
                 <a href="#" class="hover:text-gray-300 transition">Privacy Protocol</a>
                 <a href="#" class="hover:text-gray-300 transition">Terms of Jurisdiction</a>
+                <a href="#" class="hover:text-gray-300 transition">Terms & Conditions</a>
+                <a href="#" class="hover:text-gray-300 transition">GDPR Policy</a>
+                <a href="#" class="hover:text-gray-300 transition">Cookies Policy</a>
+                <a href="#" class="hover:text-gray-300 transition">Give Feedback</a>
             </div>
         </div>
     </footer>
 
-    <button id="backToTop" aria-label="Back to top" class="fixed bottom-8 right-8 bg-gov-green text-white w-12 h-12 rounded-full shadow-2xl flex items-center justify-center opacity-0 transition-opacity duration-300 hover:bg-green-700 z-50 pointer-events-none border border-green-800">
-        <i class="fa-solid fa-arrow-up"></i>
-    </button>
+    <div id="progress-container" class="fixed bottom-8 right-8 w-14 h-14 rounded-full z-50 opacity-0 pointer-events-none transition-opacity duration-300 shadow-2xl">
+        <button id="backToTop" aria-label="Back to top" class="absolute inset-1 bg-black text-white rounded-full flex items-center justify-center hover:bg-gray-900 transition outline-none">
+            <i class="fa-solid fa-arrow-up"></i>
+        </button>
+    </div>
 
     <script>
         // 1. Hero Slideshow Logic (Crossfade)
@@ -520,16 +701,39 @@
         
         setInterval(showNextSlide, 6000);
 
-        // 2. Back to Top Logic
+        // 2. Back to Top Logic with Circular Stroke Progress
+        const progressContainer = document.getElementById('progress-container');
         const backToTopBtn = document.getElementById('backToTop');
         
         window.addEventListener('scroll', () => {
-            if (window.scrollY > 400) {
-                backToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
-                backToTopBtn.classList.add('opacity-100', 'pointer-events-auto');
+            const scrollPx = document.documentElement.scrollTop || document.body.scrollTop;
+            const winHeightPx = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            
+            // Calculate scroll percentage (0 to 100)
+            const pct = Math.min(Math.max((scrollPx / winHeightPx) * 100, 0), 100);
+            
+            // Flag colors logic
+            let gradient = '';
+            if (pct <= 33.33) {
+                // Only Green
+                gradient = `conic-gradient(#00A859 ${pct}%, transparent 0)`;
+            } else if (pct <= 66.66) {
+                // Green + White
+                gradient = `conic-gradient(#00A859 33.33%, #FFFFFF 33.33% ${pct}%, transparent 0)`;
             } else {
-                backToTopBtn.classList.remove('opacity-100', 'pointer-events-auto');
-                backToTopBtn.classList.add('opacity-0', 'pointer-events-none');
+                // Green + White + Red
+                gradient = `conic-gradient(#00A859 33.33%, #FFFFFF 33.33% 66.66%, #D92A1C 66.66% ${pct}%, transparent 0)`;
+            }
+
+            progressContainer.style.background = gradient;
+
+            // Visibility toggle
+            if (scrollPx > 400) {
+                progressContainer.classList.remove('opacity-0', 'pointer-events-none');
+                progressContainer.classList.add('opacity-100', 'pointer-events-auto');
+            } else {
+                progressContainer.classList.remove('opacity-100', 'pointer-events-auto');
+                progressContainer.classList.add('opacity-0', 'pointer-events-none');
             }
         });
 
